@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import { getImage } from "astro:assets";
+import defaultOgImage from '../images/No es otra noche más Cover.webp';
+
+interface Props {
+	title: string;
+	description?: string;
+	image?: string;
+}
+
+const { 
+	title, 
+	description = 'Conspiración Majorana - Rock, Hard Rock y Alternativo desde Minas, Uruguay. Descubre nuestra música, historia y próximos lanzamientos.',
+	image
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const optimizedOgImage = await getImage({
+	src: defaultOgImage,
+	format: 'webp',
+	width: 1200,
+	height: 630,
+});
+
+const socialImageURL = image ? new URL(image, Astro.site) : new URL(optimizedOgImage.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<!-- Primary Meta Tags -->
+		<title>{title}</title>
+		<meta name="title" content={title} />
+		<meta name="description" content={description} />
+		<meta name="keywords" content="Conspiración Majorana, Rock Uruguayo, Banda de Rock Minas, Hard Rock Uruguay, Música Alternativa, Rock Latino, Banda Uruguaya" />
+		<meta name="author" content="Conspiración Majorana" />
+		<meta name="theme-color" content="#09090b" />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={socialImageURL} />
+		<meta property="og:site_name" content="Conspiración Majorana" />
+		<meta property="og:locale" content="es_UY" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={socialImageURL} />
+	</head>
+	<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-red-600 selection:text-white">
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	html {
+		font-family: system-ui, sans-serif;
+	}
+</style>

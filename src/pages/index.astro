@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/react/Navbar.jsx';
+import Hero from '../components/react/Hero.jsx';
+import Bio from '../components/react/Bio.jsx';
+import Members from '../components/react/Members.jsx';
+import Contact from '../components/react/Contact.jsx';
+import Footer from '../components/react/Footer.jsx';
+import EPRelease from '../components/react/EPRelease.jsx';
+
+// Import images
+import alomyImg from '../images/Band Member - Alomy Prates - Batería.webp';
+import facundoImg from '../images/Band Member - Facundo Ballardo - Guitarra.webp';
+import luisImg from '../images/Band Member - Luis Martínez - Vocales.webp';
+import mateoImg from '../images/Band Member - Mateo Mérola - Teclados.webp';
+import nebyxImg from '../images/Band Member - NebyX - Bajo.webp';
+import managerImg from '../images/Horacio Casanova - Manager.webp';
+import epCoverImg from '../images/No es otra noche más Cover.webp';
+import spotifyLogo from '../images/Spotify.svg';
+import youtubeMusicLogo from '../images/YoutubeMusic.svg';
+
+const members = [
+  { name: 'Luis Martínez', role: 'Vocales', imageUrl: luisImg.src },
+  { name: 'Facundo Ballardo', role: 'Guitarra', imageUrl: facundoImg.src },
+  { name: 'NebyX', role: 'Bajo', imageUrl: nebyxImg.src },
+  { name: 'Mateo Mérola', role: 'Teclados', imageUrl: mateoImg.src },
+  { name: 'Alomy Prates', role: 'Batería', imageUrl: alomyImg.src },
+];
+---
+
+<Layout title="Conspiración Majorana | Rock Uruguayo" description="Sitio oficial de Conspiración Majorana. Rock, Hard Rock y Alternativo desde Minas, Uruguay.">
+	<Navbar client:load />
+	<main>
+		<Hero client:load />
+		<EPRelease 
+			coverImage={epCoverImg.src} 
+			spotifyLogo={spotifyLogo.src} 
+			youtubeMusicLogo={youtubeMusicLogo.src} 
+			client:visible 
+		/>
+		<Bio client:visible />
+		<Members members={members} client:visible />
+		<Contact managerImage={managerImg.src} client:visible />
+	</main>
+	<Footer client:visible />
+</Layout>
